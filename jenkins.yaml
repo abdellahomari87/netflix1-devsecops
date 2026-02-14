@@ -1,0 +1,12 @@
+jenkins:
+  systemMessage: "Jenkins configuré via Code (JCasC) sur EC2."
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+       - id: "admin"
+         password: "votre_password_robuste"
+  authorizationStrategy:
+    fullControlOnceLoggedIn:
+      allowAnonymousRead: false
