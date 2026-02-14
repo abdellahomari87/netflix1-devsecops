@@ -1,12 +1,20 @@
 #!/bin/bash
 set -e
 
-# 1. Installation de Jenkins & Java
+# 1. Nettoyage des anciennes tentatives (optionnel mais propre)
+sudo rm -f /usr/share/keyrings/jenkins-keyring.asc
+
+# 2. Téléchargement de la clé correcte
+# Note : On utilise --dearmor pour que le format soit compatible avec toutes les versions d'apt
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo gpg --dearmor -o /usr/share/keyrings/jenkins-keyring.gpg
+
+# 3. Ajout du dépôt avec le lien explicite vers la clé (signed-by)
+# Attention au suffixe .gpg ici !
+echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.gpg] https://pkg.jenkins.io/debian-stable binary/" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+# 4. Update et Install
 sudo apt update
-sudo apt install -y fontconfig openjdk-17-jre wget
-sudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
-echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
-sudo apt update
+sudo apt install -y fontconfig openjdk-17-jre
 sudo apt install -y jenkins
 
 # 2. Suppression du Setup Wizard & Définition du chemin JCasC
